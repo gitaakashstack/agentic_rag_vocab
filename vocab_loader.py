@@ -53,6 +53,6 @@ def load_vocab_folder(folder: str) -> list[Document]:
     return docs
 
 
-if __name__ == "__main__":
-    for d in load_vocab_folder("docs"):
-        print(f"{d.metadata['lemma']:<14} | {d.page_content}")
+# if __name__ == "__main__":
+    # for d in load_vocab_folder("docs"):
+        # print(f"{d.metadata['lemma']:<14} | {d.page_content}")
