@@ -1,3 +1,5 @@
+import os
+
 from dotenv import load_dotenv
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_openai import ChatOpenAI
@@ -5,16 +7,16 @@ from pydantic import BaseModel, Field
 
 load_dotenv()
 
-llm = ChatOpenAI(model="gpt-6-luna")
+llm = ChatOpenAI(model=os.getenv("OPENAI_MODEL", "gpt-6-luna"))
 
 
-class GradeHallucinations(BaseModel):
+class GradeHallucination(BaseModel):
     """Binary score for hallucination present in generation answer."""
 
-    binary_score: bool = Field(
+    binary_score: str = Field(
         description="Answer is grounded in the facts, 'yes' or 'no'"
     )
-llm_with_struct_output = llm.with_structured_output(GradeHallucinations)
+llm_with_struct_output = llm.with_structured_output(GradeHallucination)
 
 # Prompt taken from rlm/rag-hallucinations
 system_message = """

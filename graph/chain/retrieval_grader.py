@@ -1,16 +1,18 @@
-from dataclasses import Field
+from pydantic import BaseModel, Field
 
 from dotenv import load_dotenv
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_openai import ChatOpenAI
-from pydantic import BaseModel
+
 
 load_dotenv()
 
 class GradeDocuments(BaseModel):
     """Binary score for relevance check on retrieved documents"""
 
-    binary_score: str = Field(description="Documents are relevant to the question, 'yes' or 'no'")
+    binary_score: str = Field(
+        description="Documents are relevant to the question, 'yes' or 'no'"
+    )
 
 llm = ChatOpenAI(model="gpt-6-luna")
 llm_with_struct_output = llm.with_structured_output()

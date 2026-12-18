@@ -24,7 +24,7 @@ print("Ingesting...")
 PineconeVectorStore.from_documents(
     embedding=embeddings,
     documents=docs,
-    index_name=os.getenv("PINECONE_INDEX"),
+    index_name=os.getenv("PINECONE_INDEX_NAME"),
 )
 
 print("Ingestion Finished")
